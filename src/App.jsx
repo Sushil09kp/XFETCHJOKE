@@ -9,14 +9,12 @@ function App() {
   const [error, setError] = useState("");
 
   const fetchJoke = async () => {
-    // Nayi request se pehle purana joke aur error saaf
     setJoke(null);
     setError("");
     setLoading(true);
 
     try {
       const response = await fetch(API_URL);
-      // fetch 500 jaise errors pe khud fail nahi hota, isliye manually check
       if (!response.ok) {
         throw new Error("Request failed");
       }
@@ -25,7 +23,6 @@ function App() {
     } catch {
       setError("Could not fetch a joke. Try again.");
     } finally {
-      // Success ho ya fail, loading band
       setLoading(false);
     }
   };
@@ -43,7 +40,7 @@ function App() {
         {!loading && !joke && !error && <p className="status">No joke yet.</p>}
 
         {joke && (
-          <div className="joke">
+          <div className="joke" aria-live="polite">
             <p className="setup">{joke.setup}</p>
             <p className="punchline">{joke.punchline}</p>
           </div>

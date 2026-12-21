@@ -80,3 +80,8 @@
   font-size: 0.9rem;
   padding: 0;
 }
+.fetch-btn:focus-visible,
+.link-btn:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
